@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #070a12;
+  --foreground: #e8eefc;
+  --muted: rgba(232, 238, 252, 0.72);
+  --card: rgba(255, 255, 255, 0.06);
+  --card-border: rgba(255, 255, 255, 0.10);
+  --ring: rgba(103, 232, 249, 0.45);
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  text-rendering: geometricPrecision;
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.25);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .bg-grid {
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.12) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+
+  .glass {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(16px);
+  }
+
+  .ring-soft {
+    box-shadow: 0 0 0 4px var(--ring);
+  }
+}
