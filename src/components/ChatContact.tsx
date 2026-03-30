@@ -18,7 +18,7 @@ const QUESTIONS = [
   "Hi there! What's your name?",
   "Nice to meet you. What are you building?",
   "What timeline are you targeting?",
-  "What’s the best email to reach you back?",
+  "What's the best email to reach you back?",
   "Please share your WhatsApp/phone number.",
 ] as const;
 
@@ -71,15 +71,15 @@ export function ChatContact() {
   }, []);
 
   const placeholder = useMemo(() => {
-    if (busy) return "Sending…";
-    if (sent) return "Message sent. Chat will reset soon…";
-    if (step === 0) return "Type your name…";
-    if (step === 1) return "Tell me about your project…";
-    if (step === 2) return "Timeline (e.g., 2 weeks)…";
-    if (step === 3) return "Your email…";
-    if (step === 4) return "Your phone / WhatsApp number…";
-    if (step === 5) return "Type extra details (or type 'skip')…";
-    return "Type a message…";
+    if (busy) return "Sending...";
+    if (sent) return "Message sent. Chat will reset soon...";
+    if (step === 0) return "Type your name...";
+    if (step === 1) return "Tell me about your project...";
+    if (step === 2) return "Timeline (e.g., 2 weeks)...";
+    if (step === 3) return "Your email...";
+    if (step === 4) return "Your phone / WhatsApp number...";
+    if (step === 5) return "Type extra details (or type 'skip')...";
+    return "Type a message...";
   }, [busy, sent, step]);
 
   async function sendEmail(payload: {
@@ -141,7 +141,6 @@ export function ChatContact() {
       return;
     }
 
-    // step 4: collect phone, then ask for optional details
     if (step === 4) {
       setPhone(text);
       setStep(5);
@@ -149,14 +148,13 @@ export function ChatContact() {
         () =>
           push(
             "them",
-            "Perfect — I’ve got your message. I’ll reply soon. Want to add any extra details?",
+            "Perfect - I've got your message. I'll reply soon. Want to add any extra details?",
           ),
         250,
       );
       return;
     }
 
-    // step 5: send one final email with optional extra details included
     if (step === 5) {
       setBusy(true);
       try {
@@ -192,10 +190,7 @@ export function ChatContact() {
         push("them", "Thanks, your message has been sent successfully.");
         scheduleAutoReset();
       } catch {
-        push(
-          "them", 
-          "I couldn't send your message right now",
-        );
+        push("them", "I couldn't send your message right now");
         scheduleAutoReset();
       } finally {
         setBusy(false);
@@ -207,9 +202,8 @@ export function ChatContact() {
 
   return (
     <div className="mx-auto w-full max-w-lg">
-      <div className="overflow-hidden rounded-[26px] shadow-glow ring-1 ring-white/10">
-        {/* header */}
-        <div className="flex items-center gap-3 bg-[#0A6A60] px-4 py-3">
+      <div className="overflow-hidden rounded-[30px] border border-white/10 bg-[#081124]/85 shadow-glow ring-1 ring-white/10 backdrop-blur-xl">
+        <div className="flex items-center gap-3 bg-gradient-to-r from-[#0d6b8a] via-[#0a887b] to-[#10b981] px-4 py-3">
           <div className="h-10 w-10 overflow-hidden rounded-full bg-white/10 ring-2 ring-white/10">
             <Image
               src="/siddhant.png"
@@ -227,9 +221,8 @@ export function ChatContact() {
           </div>
         </div>
 
-        {/* chat area */}
-        <div className="bg-[#e9e3db] px-3 py-4">
-          <div className="min-h-[320px] rounded-2xl bg-[#e9e3db]">
+        <div className="bg-[radial-gradient(circle_at_top,rgba(103,232,249,0.12),transparent_30%),linear-gradient(180deg,#091425_0%,#0d1423_100%)] px-3 py-4">
+          <div className="min-h-[320px] rounded-2xl">
             <div className="space-y-3">
               {messages.map((m) => {
                 const isMe = m.from === "me";
@@ -245,7 +238,7 @@ export function ChatContact() {
                       className={cn(
                         "max-w-[85%] rounded-2xl px-4 py-3 text-sm shadow-soft",
                         isMe
-                          ? "bg-[#d9fdd3] text-slate-900"
+                          ? "bg-[#bbf7d0] text-slate-900"
                           : "bg-white text-slate-900",
                       )}
                     >
@@ -257,8 +250,7 @@ export function ChatContact() {
             </div>
           </div>
 
-          {/* input */}
-          <div className="mt-4 flex items-center gap-3 rounded-full border border-black/5 bg-white px-4 py-3 shadow-soft">
+          <div className="mt-4 flex items-center gap-3 rounded-full border border-white/10 bg-white px-4 py-3 shadow-soft">
             <input
               ref={inputRef}
               value={draft}
@@ -290,4 +282,3 @@ export function ChatContact() {
     </div>
   );
 }
-

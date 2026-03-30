@@ -18,18 +18,18 @@ const links = [
 export function Navbar() {
   return (
     <div className="sticky top-0 z-50">
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#070a12] via-[#070a12]/80 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#050816] via-[#050816]/80 to-transparent" />
       <Container className="relative">
         <motion.nav
           initial={{ y: -10, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.35, ease: "easeOut" }}
           className={cn(
-            "mt-3 flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-3 py-2 shadow-glow backdrop-blur",
+            "glass-strong mt-3 flex items-center justify-between rounded-[24px] border border-white/10 px-3 py-2 shadow-glow backdrop-blur-xl",
           )}
         >
           <a href="#top" className="flex items-center gap-2 px-2 py-1">
-            <span className="relative inline-flex h-9 w-9 overflow-hidden rounded-xl bg-white/5 ring-1 ring-white/10">
+            <span className="relative inline-flex h-10 w-10 overflow-hidden rounded-2xl border border-white/10 bg-white/5 ring-1 ring-white/10">
               <Image
                 src="/siddhant.png"
                 alt={PROFILE.name}
@@ -52,7 +52,7 @@ export function Navbar() {
               <a
                 key={l.href}
                 href={l.href}
-                className="rounded-full px-3 py-2 text-sm text-slate-100/70 transition hover:bg-white/5 hover:text-slate-50"
+                className="rounded-full px-3 py-2 text-sm text-slate-100/70 transition hover:bg-white/[0.08] hover:text-slate-50"
               >
                 {l.label}
               </a>
@@ -64,7 +64,7 @@ export function Navbar() {
               href={PROFILE.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden rounded-full px-3 py-2 text-sm text-slate-100/70 transition hover:bg-white/5 hover:text-slate-50 sm:inline-flex"
+              className="hidden rounded-full px-3 py-2 text-sm text-slate-100/70 transition hover:bg-white/[0.08] hover:text-slate-50 sm:inline-flex"
             >
               <ExternalLink className="h-4 w-4" />
               <span className="ml-2">LinkedIn</span>
@@ -81,4 +81,3 @@ export function Navbar() {
     </div>
   );
 }
-

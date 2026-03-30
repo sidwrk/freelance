@@ -14,7 +14,7 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Siddhant Kumar Singh — Full-Stack Developer",
+  title: "Siddhant Kumar Singh - Full-Stack Developer",
   description:
     "Freelance full-stack developer (MERN, Next.js, NestJS, SQL/Postgres). Building fast, scalable web apps with great UX.",
 };

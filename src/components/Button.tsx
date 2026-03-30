@@ -15,10 +15,10 @@ const base =
 
 const styles: Record<NonNullable<Props["variant"]>, string> = {
   primary:
-    "bg-brand-300/90 text-slate-950 hover:bg-brand-300 shadow-soft ring-1 ring-white/10",
+    "bg-gradient-to-r from-brand-200 via-brand-300 to-cyan-200 text-slate-950 shadow-[0_12px_35px_rgba(103,232,249,0.28)] ring-1 ring-white/20 hover:brightness-105",
   secondary:
-    "glass text-slate-50 hover:bg-white/10 shadow-soft ring-1 ring-white/10",
-  ghost: "text-slate-100/80 hover:text-slate-50 hover:bg-white/5",
+    "glass-strong text-slate-50 hover:bg-white/10 shadow-soft ring-1 ring-white/10",
+  ghost: "text-slate-100/80 hover:text-slate-50 hover:bg-white/[0.08]",
 };
 
 export function Button({
@@ -45,4 +45,3 @@ export function Button({
     </button>
   );
 }
-
